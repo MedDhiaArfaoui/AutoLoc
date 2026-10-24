@@ -1,3 +1,4 @@
+
 package tn.autoloc.services;
 
 import tn.autoloc.entities.Contrat;
@@ -12,8 +13,11 @@ public interface ContratService {
 
     Optional<Contrat> chercherParId(Long id);
 
-    Contrat modifier(Long id, Contrat contrat);
+    Contrat modifier(Contrat contrat);
+
+    Contrat modifierParId(Long id, Contrat contrat);
 
     void supprimer(Long id);
 }
+
 

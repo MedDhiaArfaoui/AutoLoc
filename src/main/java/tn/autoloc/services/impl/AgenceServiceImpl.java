@@ -48,5 +48,14 @@ public class AgenceServiceImpl implements AgenceService {
         }
         agenceRepository.deleteById(id);
     }
+    @Override
+    public Agence modifierParId(Long id, Agence agence) {
+        if (!agenceRepository.existsById(id)) {
+            throw new RuntimeException("Agence introuvable : " + id);
+        }
+
+        agence.setIdAgence(id);
+        return agenceRepository.save(agence);
+    }
 }
 
