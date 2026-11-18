@@ -44,4 +44,9 @@ public class AgenceController {
     public void supprimer(@PathVariable Long id) {
         agenceService.supprimer(id);
     }
+
+    @PostMapping("/avec-vehicules")
+    public Agence ajouterAvecVehicules(@RequestBody Agence agence) {
+        return agenceService.ajouterAgenceEtAffecterVehicules(agence);
+    }
 }

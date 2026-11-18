@@ -17,4 +17,5 @@ public interface AgenceService {
     Agence modifierParId(Long id, Agence agence);
 
     void supprimer(Long id);
-}
+
+    Agence ajouterAgenceEtAffecterVehicules(Agence agence);}

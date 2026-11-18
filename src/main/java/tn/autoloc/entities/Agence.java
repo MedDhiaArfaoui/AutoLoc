@@ -1,4 +1,5 @@
 package tn.autoloc.entities;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.util.List;
 import jakarta.persistence.*;
 import lombok.*;
@@ -21,6 +22,7 @@ public class Agence {
     private String telephone;
 
     @OneToMany(mappedBy = "agence")
+    @JsonIgnoreProperties(value = "agence", allowSetters = true)
     private List<Employe> employes;
 
     @OneToMany(mappedBy = "agence")

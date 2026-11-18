@@ -1,10 +1,12 @@
 package tn.autoloc.services.impl;
 
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.autoloc.entities.Vehicule;
 import tn.autoloc.repositories.VehiculeRepository;
 import tn.autoloc.services.VehiculeService;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -48,5 +50,28 @@ public class VehiculeServiceImpl implements VehiculeService {
     public void supprimer(Long id) {
         vehiculeRepository.deleteById(id);
     }
+
+
+    @Scheduled(initialDelay = 5000, fixedRate = 60000)
+    public void actualiserEtatVehicules() {
+
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+
+        System.out.println("===== ACTUALISATION VEHICULES =====");
+
+        System.out.println("Nombre total de vehicules : "
+                + vehicules.size());
+
+        System.out.println("Date et heure : " + LocalDateTime.now());
+    }
+
+    @Scheduled(cron = "*/10 * * * * *", zone = "Africa/Tunis")
+    public void genererRapportVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        System.out.println("===== RAPPORT HEBDOMADAIRE VEHICULES =====");
+        System.out.println("Nombre total de vehicules : " + vehicules.size());
+        System.out.println("Date et heure de generation : " + LocalDateTime.now());
+    }
+
 }
 

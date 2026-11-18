@@ -15,4 +15,8 @@ public interface EmployeService {
     Employe modifier(Long id, Employe employe);
 
     void supprimer(Long id);
+
+    Employe desaffecterEmploye(Long idEmploye);
+
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
 }

@@ -1,5 +1,6 @@
 package tn.autoloc.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import tn.autoloc.Enum.RoleEmploye;
@@ -24,6 +25,7 @@ public class Employe {
 
     @ManyToOne
     @JoinColumn(name = "agence_id")
+    @JsonIgnoreProperties(value = "employes", allowSetters = true)
     private Agence agence;
 
 

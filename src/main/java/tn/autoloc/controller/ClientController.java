@@ -42,4 +42,8 @@ public class ClientController {
 
         return clientService.modifier(id, client);
     }
+    @DeleteMapping("/{id}")
+    public void supprimer(@PathVariable Long id) {
+        clientService.supprimer(id);
+    }
 }
