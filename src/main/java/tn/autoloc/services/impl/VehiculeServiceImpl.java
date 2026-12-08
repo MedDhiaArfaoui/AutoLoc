@@ -2,10 +2,12 @@ package tn.autoloc.services.impl;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import tn.autoloc.Enum.StatutVehicule;
 import tn.autoloc.entities.Vehicule;
 import tn.autoloc.repositories.VehiculeRepository;
 import tn.autoloc.services.VehiculeService;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -51,6 +53,31 @@ public class VehiculeServiceImpl implements VehiculeService {
         vehiculeRepository.deleteById(id);
     }
 
+
+    @Override
+    public List<Vehicule> findByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueContaining(String fragment) {
+        return vehiculeRepository.findByMarqueContaining(fragment);
+    }
+
+    @Override
+    public List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    public List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut) {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(statut);
+    }
 
     @Scheduled(initialDelay = 5000, fixedRate = 60000)
     public void actualiserEtatVehicules() {
